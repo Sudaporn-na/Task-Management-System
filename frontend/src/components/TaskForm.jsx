@@ -3,7 +3,9 @@ import { Loader, X } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import MessageContext from "../context/MessageContext";
 
-const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+// const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
 
 const TaskForm = ({ onClose, onSave, editingTask }) => {
   const [title, setTitle] = useState(editingTask?.title || "");

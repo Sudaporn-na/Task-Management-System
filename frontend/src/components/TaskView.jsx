@@ -13,8 +13,9 @@ import { format, parseISO } from "date-fns";
 import MessageContext from "../context/MessageContext";
 import TaskForm from "./TaskForm";
 
-const VITE_API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+// const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
 
 const TaskView = () => {
   const [tasks, setTasks] = useState([]);
@@ -43,7 +44,8 @@ const TaskView = () => {
     }
 
     try {
-      const url = new URL(`${VITE_API_BASE_URL}/api/tasks`);
+      // const url = new URL(`${VITE_API_BASE_URL}/api/tasks`);
+      const url = new URL(`${VITE_API_BASE_URL || ''}/api/tasks`, window.location.origin);
       if (filterStatus) url.searchParams.append("status", filterStatus);
       if (keyword) url.searchParams.append("q", keyword);
       if (month) url.searchParams.append("month", month);
