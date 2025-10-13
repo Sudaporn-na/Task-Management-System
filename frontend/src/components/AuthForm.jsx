@@ -3,7 +3,8 @@ import { Loader } from "lucide-react";
 import AuthContext from "../context/AuthContext";
 import MessageContext from "../context/MessageContext";
 
-const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+// const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
 const AuthForm = ({ type }) => {
   const [form, setForm] = useState({ username: "", email: "", password: "" });

@@ -9,7 +9,9 @@ import AuthForm from "./components/AuthForm";
 import TaskView from "./components/TaskView";
 import DashboardView from "./components/DashboardView";
 
-const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+// const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
 
 function App() {
   const [user, setUser] = useState(null);

@@ -1,0 +1,74 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATABASE_USER:-postgres}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-postgres}
+      POSTGRES_DB: ${DATABASE_NAME:-taskdb}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: "5432"
+      DATABASE_USER: ${DATABASE_USER:-postgres}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-postgres}
+      DATABASE_NAME: ${DATABASE_NAME:-taskdb}
+      JWT_SECRET: ${JWT_SECRET:-supersecretjwt}
+      PORT: "8080"
+      TIMEZONE: ${TIMEZONE:-Asia/Bangkok}
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - appnet
+    expose:
+      - "8080" # ให้บริการเฉพาะใน network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ""
+        # VITE_API_BASE_URL: "http://localhost:8081" 
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8081:80" # เปิดหน้าเว็บที่ http://localhost:8081
+    networks:
+      - appnet
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    command:
+      - http
+      - --log=stdout
+      - frontend:80 
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    networks:
+      - appnet
+    # ถ้าจะเปิด UI ของ ngrok:
+    # ports:
+    #   - "4040:4040"
+
+volumes:
+  pgdata:
+  uploads:
+
+networks:
+  appnet:

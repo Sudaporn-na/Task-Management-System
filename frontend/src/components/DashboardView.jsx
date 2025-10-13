@@ -11,8 +11,9 @@ import {
 import { format, parseISO, isBefore } from "date-fns";
 import MessageContext from "../context/MessageContext";
 
-const VITE_API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+// const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+const VITE_API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
 
 const DashboardView = () => {
   const [stats, setStats] = useState(null);
@@ -92,7 +93,8 @@ const DashboardView = () => {
       return;
     }
     try {
-      const url = new URL(`${VITE_API_BASE_URL}/api/tasks`);
+      // const url = new URL(`${VITE_API_BASE_URL}/api/tasks`);
+      const url = new URL(`${VITE_API_BASE_URL || ''}/api/tasks`, window.location.origin);
       if (keyword) url.searchParams.append("q", keyword);
       if (month) url.searchParams.append("month", month);
 
